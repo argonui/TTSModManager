@@ -26,6 +26,23 @@ func TestFileToJson(t *testing.T) {
 		}, {
 			jsonfiles: map[string]types.J{
 				"foo/cool.123456.json": types.J{
+					"GUID": "123456",
+					"Transform": map[string]interface{}{
+						"scaleX": float64(2),
+					},
+				},
+			},
+			want: types.J{
+				"GUID": "123456",
+				"Transform": map[string]interface{}{
+					"scaleX": float64(2),
+					"scaleY": float64(1),
+					"scaleZ": float64(1),
+				},
+			},
+		}, {
+			jsonfiles: map[string]types.J{
+				"foo/cool.123456.json": types.J{
 					"GUID":                   "123457",
 					"Nickname":               "cool",
 					"ContainedObjects_path":  "cool.123456",
