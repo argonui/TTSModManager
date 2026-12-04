@@ -32,6 +32,14 @@ func (o *objConfig) parseFromFile(filepath string, j file.JSONReader) error {
 	if err != nil {
 		return fmt.Errorf("<%s>.parseFromJSON(): %v", filepath, err)
 	}
+	// apply default scale of 1 if missing
+	if transform, ok := o.data["Transform"].(map[string]interface{}); ok {
+		for _, key := range []string{"scaleX", "scaleY", "scaleZ"} {
+			if _, exists := transform[key]; !exists {
+				transform[key] = float64(1)
+			}
+		}
+	}
 	if o.subObjDir != "" {
 		for _, oname := range o.subObjOrder {
 			subo := &objConfig{}
